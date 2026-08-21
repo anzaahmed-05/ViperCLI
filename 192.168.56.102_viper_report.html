@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerability Assessment Report - 192.168.56.102</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #475569;
+            --accent-blue: #38bdf8;
+            --sev-critical: #ef4444;
+            --sev-high: #f97316;
+            --sev-medium: #eab308;
+            --sev-low: #3b82f6;
+            --sev-info: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 6px solid var(--accent-blue);
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-blue);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .meta-table td {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .meta-table td:first-child {
+            color: var(--text-muted);
+            font-weight: 600;
+            width: 40%;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table.data-table th, table.data-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        table.data-table th {
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .badge-high { background-color: var(--sev-high); }
+        .badge-medium { background-color: var(--sev-medium); color: #000; }
+        .badge-low { background-color: var(--sev-low); }
+        .badge-info { background-color: var(--sev-info); }
+
+        .finding-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .finding-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .finding-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .finding-section {
+            margin-top: 1rem;
+        }
+
+        .finding-section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        pre, code {
+            background-color: var(--bg-primary);
+            color: var(--accent-blue);
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        pre {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            margin-top: 0.25rem;
+        }
+
+        ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Vulnerability Assessment Report</h1>
+            <div class="subtitle">Generated from ViperCLI Evidence Analysis | Authorized Security Assessment</div>
+        </header>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>Target Information</h2>
+                <table class="meta-table">
+                    <tr>
+                        <td>Target IP:</td>
+                        <td>192.168.56.102</td>
+                    </tr>
+                    <tr>
+                        <td>Scan Date:</td>
+                        <td>Fri Aug 21 02:40:09 AM EDT 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Assessor:</td>
+                        <td>Anza Ahmed (Roll No: IT-2K26-18)</td>
+                    </tr>
+                    <tr>
+                        <td>Tooling:</td>
+                        <td>ViperCLI Reconnaissance Suite</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Executive Summary</h2>
+                <p>An automated network infrastructure and web application reconnaissance scan was conducted against target host <strong>192.168.56.102</strong>. The assessment identified multiple open legacy and administrative services, server header disclosure, and missing web security headers.</p>
+                <p style="margin-top: 0.75rem;"><strong>Note:</strong> No exploitation was conducted during this assessment. Findings are based strictly on service discovery, banner analysis, and header inspection.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Overall Security Posture & Attack Surface</h2>
+        <div class="card" style="margin-bottom: 2rem;">
+            <p>The target host exhibits an enlarged attack surface due to unencrypted cleartext protocols (FTP), legacy software versions (vsftpd 2.3.4), and missing HTTP defensive security headers. Key attack surface areas include:</p>
+            <ul>
+                <li><strong>Cleartext Network Services:</strong> Plaintext FTP (Port 21) exposing potential credentials over the network.</li>
+                <li><strong>Web Server Configuration:</strong> Missing clickjacking mitigations (X-Frame-Options), missing Content-Security-Policy, and unflagged session cookies.</li>
+                <li><strong>Subdomain Exposure:</strong> Administrative and testing subdomains detected in a lab demonstration context.</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title">Open Ports and Discovered Services</h2>
+        <table class="data-table" style="margin-bottom: 2rem;">
+            <thead>
+                <tr>
+                    <th>Port / Proto</th>
+                    <th>State</th>
+                    <th>Service</th>
+                    <th>Banner / Version Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>21 / TCP</td>
+                    <td><span class="badge badge-high">Open</span></td>
+                    <td>FTP</td>
+                    <td>vsftpd 2.3.4</td>
+                </tr>
+                <tr>
+                    <td>22 / TCP</td>
+                    <td><span class="badge badge-low">Open</span></td>
+                    <td>SSH</td>
+                    <td>OpenSSH 7.2p2 Ubuntu</td>
+                </tr>
+                <tr>
+                    <td>80 / TCP</td>
+                    <td><span class="badge badge-medium">Open</span></td>
+                    <td>HTTP</td>
+                    <td>Apache httpd 2.4.41 (Ubuntu) / PHP 7.4.3</td>
+                </tr>
+                <tr>
+                    <td>443 / TCP</td>
+                    <td><span class="badge badge-medium">Open</span></td>
+                    <td>HTTPS</td>
+                    <td>Apache httpd 2.4.41 (Ubuntu)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>Web Server Observations</h2>
+                <table class="meta-table">
+                    <tr>
+                        <td>Server Banner:</td>
+                        <td>Apache/2.4.41 (Ubuntu)</td>
+                    </tr>
+                    <tr>
+                        <td>Backend Technology:</td>
+                        <td>PHP/7.4.3</td>
+                    </tr>
+                    <tr>
+                        <td>HTTP Response Code:</td>
+                        <td>200 OK</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Subdomain Findings</h2>
+                <table class="meta-table">
+                    <tr>
+                        <td>Primary Domain:</td>
+                        <td>www.192.168.56.102</td>
+                    </tr>
+                    <tr>
+                        <td>Admin Subdomain:</td>
+                        <td>admin.192.168.56.102 (Lab Demo)</td>
+                    </tr>
+                    <tr>
+                        <td>Test Subdomain:</td>
+                        <td>test.192.168.56.102 (Lab Demo)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <h2 class="section-title">Vulnerability Findings</h2>
+
+        <!-- Finding 1 -->
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="finding-title">1. Plaintext FTP Service & Legacy Software Version (vsftpd 2.3.4)</span>
+                <span class="badge badge-high">High</span>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Evidence</div>
+                <pre>PORT 21/tcp open ftp vsftpd 2.3.4</pre>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Impact</div>
+                <p>FTP transmits credentials and data in cleartext, making them vulnerable to network interception. Furthermore, the vsftpd 2.3.4 software build is legacy and associated with known historical security risks if unpatched.</p>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Remediation</div>
+                <p>Disable the unencrypted FTP service and replace it with secure protocols such as SFTP (SSH File Transfer Protocol) or FTPS (FTP over TLS).</p>
+            </div>
+        </div>
+
+        <!-- Finding 2 -->
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="finding-title">2. Unencrypted HTTP Protocol Exposed</span>
+                <span class="badge badge-high">High</span>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Evidence</div>
+                <pre>PORT 80/tcp open http Apache httpd 2.4.41</pre>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Impact</div>
+                <p>Web traffic transmitted over HTTP port 80 is unencrypted. Attackers on the same network pathway could intercept or tamper with web communications, cookies, and user input.</p>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Remediation</div>
+                <p>Enforce HTTPS across all web endpoints. Configure HTTP (port 80) to automatically redirect to HTTPS (port 443) using HTTP 301 redirects.</p>
+            </div>
+        </div>
+
+        <!-- Finding 3 -->
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="finding-title">3. Missing Anti-Clickjacking Header (X-Frame-Options)</span>
+                <span class="badge badge-medium">Medium</span>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Evidence</div>
+                <pre>+ Anti-Clickjacking X-Frame-Options header is not present.</pre>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Impact</div>
+                <p>Without clickjacking protection, malicious external sites can frame the web application, potentially tricking users into performing unintentional actions on the application.</p>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Remediation</div>
+                <p>Configure the web server to send the <code>X-Frame-Options: DENY</code> or <code>X-Frame-Options: SAMEORIGIN</code> response header.</p>
+            </div>
+        </div>
+
+        <!-- Finding 4 -->
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="finding-title">4. Session Cookie Missing HttpOnly Flag</span>
+                <span class="badge badge-medium">Medium</span>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Evidence</div>
+                <pre>+ Cookie ASP.NET_SessionId created without the HttpOnly flag.</pre>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Impact</div>
+                <p>Cookies without the <code>HttpOnly</code> attribute can be accessed via client-side scripts (e.g., JavaScript). If a Cross-Site Scripting (XSS) vulnerability exists, attackers can steal active session identifiers.</p>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Remediation</div>
+                <p>Ensure all session management cookies are set with the <code>HttpOnly</code> attribute and the <code>Secure</code> flag in production environments.</p>
+            </div>
+        </div>
+
+        <!-- Finding 5 -->
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="finding-title">5. Missing Content-Security-Policy (CSP) Header</span>
+                <span class="badge badge-medium">Medium</span>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Evidence</div>
+                <pre>+ Content-Security-Policy header is missing.</pre>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Impact</div>
+                <p>Absence of a Content-Security-Policy allows browsers to execute scripts from any domain, increasing susceptibility to Cross-Site Scripting (XSS) and data injection attacks.</p>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Remediation</div>
+                <p>Implement a robust <code>Content-Security-Policy</code> header defining trusted content sources for scripts, styles, images, and frames.</p>
+            </div>
+        </div>
+
+        <!-- Finding 6 -->
+        <div class="finding-card">
+            <div class="finding-header">
+                <span class="finding-title">6. Detailed Service Version Disclosure</span>
+                <span class="badge badge-low">Low</span>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Evidence</div>
+                <pre>Server: Apache/2.4.41 (Ubuntu)
+X-Powered-By: PHP/7.4.3
+OpenSSH 7.2p2 Ubuntu</pre>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Impact</div>
+                <p>Exposing specific version details helps malicious actors identify known public vulnerabilities applicable to exact software builds.</p>
+            </div>
+            <div class="finding-section">
+                <div class="finding-section-title">Remediation</div>
+                <p>Configure Apache (<code>ServerTokens Prod</code>, <code>ServerSignature Off</code>), PHP (<code>expose_php = Off</code>), and SSH to obscure detailed version information from public headers.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Security Hardening Recommendations</h2>
+        <div class="card" style="margin-bottom: 2rem;">
+            <ul>
+                <li><strong>SSH Configuration:</strong> Restrict SSH exposure on port 22, disable root login via SSH, and enforce public key authentication over password authentication.</li>
+                <li><strong>Patch & Updates:</strong> Update system dependencies, including OpenSSH (7.2p2) and PHP (7.4.3), to modern supported upstream versions.</li>
+                <li><strong>Environment Isolation:</strong> Remove or secure demonstration subdomains (<code>admin.192.168.56.102</code> and <code>test.192.168.56.102</code>) before moving to production environments.</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title">Scan Limitations</h2>
+        <div class="card" style="margin-bottom: 2rem;">
+            <ul>
+                <li><strong>Non-Exploits Audit:</strong> The assessment relies purely on static header analysis and automated banner discovery; no active exploitation was attempted.</li>
+                <li><strong>Simulated Data:</strong> Certain host resolution and subdomain findings reflect simulated lab conditions as indicated in the tool output.</li>
+                <li><strong>Scope Limitation:</strong> Authenticated vulnerability testing, deep web application scanning, and internal network audits were not conducted during this run.</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title">Conclusion</h2>
+        <div class="card">
+            <p>The target host <code>192.168.56.102</code> demonstrates several common infrastructure and web configuration vulnerabilities. Implementing TLS enforcement, disabling unencrypted FTP, configuring proper HTTP security headers, and suppressing banner disclosure will significantly elevate the target's baseline security posture.</p>
+        </div>
+    </div>
+</body>
+</html>
